@@ -1,0 +1,26 @@
+=== Football Portal single-origin proxy verification — 2026-12-06 03:35 UTC ===
+
+--- GET / (through proxy :8080) ---
+status:200
+Atlas United occurrences: 1
+
+--- GET /api/meta ---
+{"mockMode":true,"defaultFavoriteTeamId":101}
+status:200
+
+--- GET /api/leagues ---
+[{"id":1,"name":"Premier Division","type":"League","logo":null,"country":{"name":"Fictionland","code":"FL","flag":null},"season":2026,"seasons":[2026,2025,2024,2023,2022]},{"id":2,"name":"National Cup","type":"Cup","logo":null,"country":{"name":"Fictionland","code":"FL","flag":null},"season":2026,"seasons":[2026,2025,2024,2023,2022]},{"id":3,"name":"Continental Trophy","type":"Cup","logo":null,"country":{"name":"World","code":null,"flag":null},"season":2026,"seasons":[2026,2025,2024,2023,2022]},{"id":4,"name":"Meridia First Division","type":"League","logo":null,"country":{"name":"Meridia","code":"MD","flag":null},"season":2026,"seasons":[2026,2025,2024,2023,2022]},{"id":5,"name":"Northshore 
+
+--- GET /live ---
+status:200
+--- GET /socket.io/ (polling handshake -> API) ---
+0{"sid":"OD8Uci4pzJygDIu_AAAB","upgrades":["websocket"],"pingInterval":25000,"pingTimeout":20000,"maxPayload":1000000}
+status:200
+
+
+--- POST /api/auth/register (Next route handler via WEB exception) ---
+HTTP/1.1 200 OK
+set-cookie: fp_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiZWZmOTBkMC0yNTczLTQxZWYtYmUyNy0xNDI4NzQ2YzM3OWYiLCJlbWFpbCI6InByb3h5LXRyaWFsQGtvb29yYS5sb2NhbCIsImlhdCI6MTc5NjUyODEwMiwiZXhwIjoxNzk3MTMyOTAyfQ.y_J2ziFq7ll5obCgGdTiDV_I259cXUgUkGiYgJKpmV8; Path=/; Expires=Sun, 13 Dec 2026 03:35:02 GMT; Max-Age=604800; HttpOnly; SameSite=lax
+{"user":{"id":"beff90d0-2573-41ef-be27-1428746c379f","email":"proxy-trial@kooora.local","displayName":"Proxy Fan","favoriteTeamId":null,"f---
+WebSocket upgrade test through proxy (socket.io-client -> ws://localhost:8080/live):
+WS: connected via proxy, socket id = El8TnKrvooOHPG-kAAAB (transports: websocket)
